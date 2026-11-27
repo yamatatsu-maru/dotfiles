@@ -1,5 +1,21 @@
 # dotfiles
 
+## Windows のアプリ
+
+リポジトリ直下から WinGet でまとめて導入します。
+
+```powershell
+winget import -i .\windows\winget.json --no-upgrade
+```
+
+- 基本ツールは Git、GitHub CLI、VS Code、Neovim、fzf、zoxide、ripgrep です。Git for Windows には Git Bash も含まれます。
+- Docker Desktop と Chrome は macOS の Brewfile に合わせて含めています。使わない端末では、該当する項目を一覧から外してから実行できます。
+- Zsh の補完は macOS 側で管理します。mise は別の導入タスクで扱い、Node、Yarn、fnm はこの一覧の対象外です。
+
+バージョン指定は省略しています。`--no-upgrade` を付けると、既に導入済みのアプリは更新をスキップします。
+
+インポート後は PowerShell 7 で `./setup.ps1 -SkipInstall` を実行すると、Neovim の設定だけ配置できます。
+
 ## Windows の Neovim
 
 Windows ネイティブの PowerShell 7 で、リポジトリ直下から実行します。

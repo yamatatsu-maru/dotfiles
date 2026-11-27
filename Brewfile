@@ -1,15 +1,10 @@
-cask_args appdir: "/Applications"cask_args appdir: "/Applications"cask_args appdir: "/Applications"
-
-brew "bash-completion"
-brew "node"
 brew "fzf"
-brew "yarn"
-brew "unar"
+brew "zoxide"
 brew "zsh-completions"
 brew "neovim"
+brew "gh"
+brew "ripgrep"
 
 cask "docker"
-cask "firefox"
 cask "google-chrome"
-cask "shiftit"
 cask "visual-studio-code"

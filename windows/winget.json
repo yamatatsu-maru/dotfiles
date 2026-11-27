@@ -16,6 +16,7 @@
         { "PackageIdentifier": "junegunn.fzf" },
         { "PackageIdentifier": "ajeetdsouza.zoxide" },
         { "PackageIdentifier": "BurntSushi.ripgrep.MSVC" },
+        { "PackageIdentifier": "jdx.mise" },
         { "PackageIdentifier": "jftuga.less" },
         { "PackageIdentifier": "Docker.DockerDesktop" },
         { "PackageIdentifier": "Google.Chrome" }

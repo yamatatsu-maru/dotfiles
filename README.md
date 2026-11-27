@@ -21,7 +21,7 @@ winget import -i .\windows\winget.json --no-upgrade
 - 基本ツールは Git、GitHub CLI、VS Code、Neovim、fzf、zoxide、ripgrep です。Git for Windows には Git Bash も含まれます。
 - Windows では、PowerShell で使えるページャーとして less も導入します。
 - Docker Desktop と Chrome は macOS の Brewfile に合わせて含めています。使わない端末では、該当する項目を一覧から外してから実行できます。
-- Zsh の補完は macOS 側で管理します。mise は別の導入タスクで扱い、Node、Yarn、fnm はこの一覧の対象外です。
+- mise は両 OS の一覧に含まれます。Node や Yarn のバージョンは各プロジェクトで管理します。Zsh の追加補完は macOS 側に含まれます。
 
 バージョン指定は省略しています。`--no-upgrade` を付けると、既に導入済みのアプリは更新をスキップします。
 
@@ -53,6 +53,17 @@ Windows では WinGet でアプリを導入したあと、`./setup.ps1` で posh
 `Ctrl+R` で履歴、`Ctrl+T` でファイルを検索できます。`z` は訪問済みのディレクトリへ移動し、`zi` は候補を一覧から選びます。
 
 macOS では、アプリ導入後に `bash setup.sh` で Zsh・VS Code・Neovim の設定をリンクします。リポジトリのパスはスクリプトの位置から解決します。既存の設定と衝突した場合は、対象のパスを表示し、上書きせず終了コード 1 を返します。Zsh を開き直すと `Ctrl+R`、`Ctrl+T`、`z`、`zi` が使えます。
+
+## mise
+
+WinGet または Homebrew で導入したあと、ターミナルを開き直して `mise --version` で確認します。`mise.toml` があるプロジェクトでは、内容を確認してから以下を実行します。
+
+```sh
+mise install
+mise exec -- node --version
+```
+
+`mise exec` は対象コマンドだけプロジェクトの環境で実行できます。普段使いの fnm や nvm から切り替える前に、この方法で動作を確認できます。既存の `.node-version` や `.nvmrc` を mise で使う場合は、`mise settings add idiomatic_version_file_enable_tools node` で読み込みを有効にします。
 
 ## VS Code の設定と日本語 IME
 

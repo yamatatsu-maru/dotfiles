@@ -5,6 +5,7 @@ brew "zsh-completions"
 brew "neovim"
 brew "gh"
 brew "ripgrep"
+brew "mise"
 
 cask "docker-desktop"
 cask "google-chrome"

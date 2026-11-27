@@ -1,11 +1,24 @@
 vim.opt.number = true
 vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.undofile = true
+vim.opt.inccommand = "split"
+vim.opt.scrolloff = 4
 vim.opt.mouse = "a"
 vim.opt.clipboard = "unnamedplus"
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.opt.fileencodings = { "ucs-bom", "utf-8", "iso-2022-jp", "euc-jp", "cp932" }
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("DotfilesMarkdownWrap", { clear = true }),
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
+})
 
 vim.keymap.set({ "n", "x", "o" }, ";", ":")
 vim.keymap.set("i", "jj", "<Esc>")

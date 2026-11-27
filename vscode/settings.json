@@ -1,5 +1,5 @@
 {
-  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
   "terminal.integrated.defaultProfile.osx": "zsh",
   "editor.multiCursorModifier": "ctrlCmd", // マウスでの複数選択時の修飾キーを変更
   "editor.renderControlCharacters": true, // 制御文字を表示

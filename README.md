@@ -19,6 +19,7 @@ winget import -i .\windows\winget.json --no-upgrade
 ```
 
 - 基本ツールは Git、GitHub CLI、VS Code、Neovim、fzf、zoxide、ripgrep です。Git for Windows には Git Bash も含まれます。
+- Windows では、PowerShell で使えるページャーとして less も導入します。
 - Docker Desktop と Chrome は macOS の Brewfile に合わせて含めています。使わない端末では、該当する項目を一覧から外してから実行できます。
 - Zsh の補完は macOS 側で管理します。mise は別の導入タスクで扱い、Node、Yarn、fnm はこの一覧の対象外です。
 

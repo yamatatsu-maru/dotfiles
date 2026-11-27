@@ -46,6 +46,12 @@ if (-not $SkipInstall -and -not (Get-Command nvim.exe -CommandType Application -
     }
 }
 
+if (-not $SkipInstall -and -not (Get-Module -ListAvailable -Name posh-git)) {
+    if ($PSCmdlet.ShouldProcess('posh-git', 'Install from PowerShell Gallery for the current user')) {
+        Install-Module -Name posh-git -Repository PSGallery -Scope CurrentUser
+    }
+}
+
 if ($existing) {
     Write-Host "Neovim configuration is already in place: $target"
 } elseif ($PSCmdlet.ShouldProcess($target, 'Copy Neovim configuration')) {

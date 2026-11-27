@@ -53,7 +53,7 @@ nnoremap <silent> mn :bnext<CR>
 
 " 文字コード、改行コード自動判別
 :set encoding=utf-8
-:set fileencodings=utj-8,iso-2022-jp,euc-jp,sjis
+:set fileencodings=ucs-bom,utf-8,iso-2022-jp,euc-jp,sjis
 :set fileformats=unix,dos,mac
 
 " NERDTree settings
@@ -70,7 +70,6 @@ set nofoldenable
   " rubyではrubocop
 let g:ale_linters = {'ruby': ['rubocop']}
 let g:ale_fix_on_save = 1
-let g:ale_ruby_rubocop_executable = '/usr/local/bin/rubocop'
   " 画面が動かないように
 let g:ale_sign_column_always = 1
   " シンボル設定
@@ -125,7 +124,7 @@ if dein#load_state(s:dein_dir)
 
   " プラグインリストを収めた TOML ファイル
   " 予め TOML ファイルを用意しておく
-  let g:rc_dir    = expand("~/.config/nvim/")
+  let g:rc_dir    = stdpath('config')
   let s:toml      = g:rc_dir . '/dein.toml'
   let s:lazy_toml = g:rc_dir . '/dein_lazy.toml'
 
@@ -138,13 +137,6 @@ if dein#load_state(s:dein_dir)
   call dein#save_state()
 endif
 
-call dein#add('Shougo/deoplete.nvim')
-if !has('nvim')
-  call dein#add('roxma/nvim-yarp')
-  call dein#add('roxma/vim-hug-neovim-rpc')
-endif
-let g:deoplete#enable_at_startup = 1
-let g:deoplete#enable_smart_case=1
 inoremap <expr><TAB> pumvisible() ? "\<C-N>" : "\<TAB>"
 
 " もし、未インストールものものがあったらインストール

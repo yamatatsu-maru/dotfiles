@@ -32,8 +32,14 @@ local normal_mappings = {
   sO = "<C-w>=",
   mp = "<Cmd>bprevious<CR>",
   mn = "<Cmd>bnext<CR>",
-  ["<C-e>"] = "<Cmd>Explore<CR>",
 }
 for key, action in pairs(normal_mappings) do
   vim.keymap.set("n", key, action, { silent = true })
 end
+
+vim.keymap.set("n", "<C-e>", function()
+  if vim.fn.exists(":Explore") == 0 then
+    vim.cmd.packadd("netrw")
+  end
+  vim.cmd.Explore()
+end, { silent = true })

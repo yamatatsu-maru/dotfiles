@@ -36,13 +36,23 @@ Windows ネイティブの PowerShell 7 で、リポジトリ直下から実行�
 ./setup.ps1
 ```
 
-`nvim.exe` が PATH に見つからなければ WinGet で安定版を導入します。設定の配置だけ行う場合は `./setup.ps1 -SkipInstall` を使います。
+`nvim.exe` が PATH に見つからなければ WinGet で安定版を導入します。posh-git が見つからなければ PowerShell Gallery から現在のユーザー向けに導入します。Neovim 設定の配置だけ行う場合は `./setup.ps1 -SkipInstall` を使います。
 
 設定は通常 `%LOCALAPPDATA%\nvim\init.lua` にコピーされます。`XDG_CONFIG_HOME` と `NVIM_APPNAME` を設定している場合は、その値に従います。同じ設定を再配置する必要はありません。差分がある `init.lua` や既存の `init.vim` がある場合は、先に内容を確認し、必要な設定を手動で移してください。
 
 インストール後はターミナルを開き直し、`nvim --version` と `nvim` で確認できます。`jj` で挿入モードを抜ける操作や `sh` などの分割移動を引き継ぎ、`Ctrl+E` で組み込みのファイルブラウザーを開きます。
 
-macOS 用のセットアップは `setup.sh` です。
+## シェル設定
+
+Windows では WinGet でアプリを導入したあと、`./setup.ps1` で posh-git を、`Install-Module PSFzf -Scope CurrentUser` で PSFzf を導入できます。既存の `$PROFILE` に以下を追加し、リポジトリの実際のパスに合わせてください。
+
+```powershell
+. "$HOME/Development/dotfiles/powershell/profile.ps1"
+```
+
+`Ctrl+R` で履歴、`Ctrl+T` でファイルを検索できます。`z` は訪問済みのディレクトリへ移動し、`zi` は候補を一覧から選びます。
+
+macOS では、アプリ導入後に `bash setup.sh` で Zsh・VS Code・Neovim の設定をリンクします。リポジトリのパスはスクリプトの位置から解決します。既存の設定と衝突した場合は、対象のパスを表示し、上書きせず終了コード 1 を返します。Zsh を開き直すと `Ctrl+R`、`Ctrl+T`、`z`、`zi` が使えます。
 
 ## VS Code の設定と日本語 IME
 

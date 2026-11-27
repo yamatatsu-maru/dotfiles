@@ -1,5 +1,6 @@
 {
-  "terminal.integrated.shell.osx": "/bin/zsh",
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "editor.multiCursorModifier": "ctrlCmd", // マウスでの複数選択時の修飾キーを変更
   "editor.renderControlCharacters": true, // 制御文字を表示
   "editor.renderLineHighlight": "all", // 選択行を行番号含めすべてハイライト
@@ -53,14 +54,6 @@
   "vim.normalModeKeyBindingsNonRecursive": [
     {
       "before": [
-        "<C-n>"
-      ],
-      "commands": [
-        ":nohl"
-      ]
-    },
-    {
-      "before": [
         ";"
       ],
       "after": [
@@ -72,7 +65,7 @@
         "J"
       ],
       "commands": [
-        "workbench.action.previousEditorInGroup",
+        "workbench.action.previousEditorInGroup"
       ]
     },
     {
@@ -80,73 +73,28 @@
         "K"
       ],
       "commands": [
-        "workbench.action.nextEditorInGroup",
+        "workbench.action.nextEditorInGroup"
       ]
     },
     {
       "before": [
-        "g",
-        "h"
+        "f",
+        "g"
       ],
       "commands": [
-        "cursorHome",
-      ]
-    },
-    {
-      "before": [
-        "g",
-        "l"
-      ],
-      "commands": [
-        "cursorEnd",
-      ]
-    },
-    {
-      "before": [
-        "t",
-        "vim.handleKeys"
-      ],
-      "after": [
-        "i",
-        "vim.handleKeys",
-        "<Esc>"
-      ]
-    },
-    {
-      "before": [
-        "m",
-        "b"
-      ],
-      "commands": [
-        "editor.action.marker.prevInFiles",
-      ]
-    },
-    {
-      "before": [
-        "m",
-        "n"
-      ],
-      "commands": [
-        "editor.action.marker.nextInFiles",
-      ]
-    },
-    {
-      "before": ["<leader>", "%"],
-      "commands": [
-        {
-          "command": "editor.emmet.action.matchTag"
-        }
+        "editor.action.revealDefinition"
       ]
     }
   ],
   "vim.leader": "<space>",
   "vim.handleKeys": {
-    "<C-a>": false,
-    "<C-f>": false
+    "<C-p>": false,
+    "<C-n>": false,
+    "<C-f>": false,
+    "<C-i>": false,
+    "<C-j>": false
   },
   "vim.enableNeovim": true,
-  "vim.neovimPath": "/usr/local/bin/nvim",
-  "workbench.editor.showTabs": true,
   "diffEditor.ignoreTrimWhitespace": false,
   "diffEditor.renderSideBySide": false,
   "editor.fontSize": 13,

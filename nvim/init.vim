@@ -56,20 +56,6 @@ nnoremap <silent> mn :bnext<CR>
 :set fileencodings=utj-8,iso-2022-jp,euc-jp,sjis
 :set fileformats=unix,dos,mac
 
-" 普通にペーストできる
-if &term =~ "xterm"
-    let &t_SI .= "\e[?2004h"
-    let &t_EI .= "\e[?2004l"
-    let &pastetoggle = "\e[201~"
-
-    function XTermPasteBegin(ret)
-        set paste
-        return a:ret
-    endfunction
-
-    inoremap <special> <expr> <Esc>[200~ XTermPasteBegin("")
-endif
-
 " NERDTree settings
   " show dot file
   let NERDTreeShowHidden = 1

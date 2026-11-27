@@ -1,5 +1,4 @@
 artdiniz.quitcontrol-vscode
-CoenraadS.bracket-pair-colorizer-2
 dbaeumer.vscode-eslint
 esbenp.prettier-vscode
 GitHub.vscode-pull-request-github

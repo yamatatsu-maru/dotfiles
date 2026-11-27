@@ -1,0 +1,6 @@
+{
+  "vim.autoSwitchInputMethod.enable": true,
+  "vim.autoSwitchInputMethod.defaultIM": "com.apple.keylayout.ABC",
+  "vim.autoSwitchInputMethod.obtainIMCmd": "im-select",
+  "vim.autoSwitchInputMethod.switchIMCmd": "im-select {im}"
+}

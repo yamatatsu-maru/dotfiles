@@ -12,14 +12,6 @@ export NVM_DIR="$HOME/.config"
 
 test -r ~/git-completion.bash && . ~/git-completion.bash
 
-# android settings
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-
-
 # re-wrote the script above
 bind '"\C-r": "\C-x1\e^\er"'
 bind -x '"\C-x1": __fzf_history';

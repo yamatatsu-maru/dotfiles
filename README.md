@@ -42,3 +42,14 @@ Windows ネイティブの PowerShell 7 で、リポジトリ直下から実行�
 インストール後はターミナルを開き直し、`nvim --version` と `nvim` で確認できます。`jj` で挿入モードを抜ける操作や `sh` などの分割移動を引き継ぎ、`Ctrl+E` で組み込みのファイルブラウザーを開きます。
 
 macOS 用のセットアップは `setup.sh` です。
+
+## VS Code の設定と日本語 IME
+
+VS Code の「Preferences: Open User Settings (JSON)」を開き、`vscode/settings.json` の共通設定と、対応する OS の IME 設定のキーを既存の JSON オブジェクトに追加・更新します。IME ファイルは設定の差分です。
+
+- Windows は `vscode/ime.windows.json` を使います。今使っている `im-select.exe` を VS Code から PATH で実行できるようにします。
+- macOS は `vscode/ime.macos.json` を使います。`brew tap daipeihust/tap` と `brew install im-select` で導入できます。英数入力に切り替えた状態で `im-select` を実行し、表示された ID が `com.apple.keylayout.ABC` と異なる場合は `defaultIM` をその値に調整します。VS Code から PATH で見つからない場合は、2つのコマンド設定に `command -v im-select` で確認した絶対パスを指定します。
+
+`setup.sh` で共通設定をリンク済みの場合、User Settings への編集はリポジトリにも反映されます。IME の差分を適用する前に、リンクをローカルのコピーへ置き換えてください。
+
+VSCodeVim の Ex コマンド連携には、VS Code から PATH で見える `nvim` が必要です。適用後は VS Code を再起動し、Markdown で日本語入力からノーマルモードに戻ると英数へ切り替わり、挿入モードへ入ると元の入力方式に戻ることを確認します。

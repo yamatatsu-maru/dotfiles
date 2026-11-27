@@ -1,5 +1,15 @@
 # dotfiles
 
+## macOS のアプリ
+
+Homebrew を導入済みの Mac で、リポジトリ直下から実行します。
+
+```sh
+brew bundle install --file=./Brewfile --no-upgrade
+```
+
+Windows の一覧と同じ開発ツール・アプリに加え、macOS では Zsh の追加補完を導入します。Docker Desktop と Chrome を使わない端末では、該当する行を Brewfile から外してから実行できます。
+
 ## Windows のアプリ
 
 リポジトリ直下から WinGet でまとめて導入します。

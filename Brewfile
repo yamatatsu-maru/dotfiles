@@ -1,3 +1,4 @@
+brew "git"
 brew "fzf"
 brew "zoxide"
 brew "zsh-completions"
@@ -5,6 +6,6 @@ brew "neovim"
 brew "gh"
 brew "ripgrep"
 
-cask "docker"
+cask "docker-desktop"
 cask "google-chrome"
 cask "visual-studio-code"
